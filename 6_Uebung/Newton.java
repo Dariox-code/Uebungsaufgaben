@@ -1,20 +1,22 @@
 public class Newton {
 
     public static void main(String[] args) {
-        if (args.length = 0) {
-            System.out.println("ERROR: keine Argumente übergeben")
+        if (args.length == 0 || args.length > 1) {
+            System.out.println("ERROR: keine oder zu viele Argumente übergeben");
             return;
         }
 
+        double c = Double.parseDouble(args[0]);
+
         if (c <= 0) {
             System.out.println("ERROR: kann keine Wurzel aus negativen Zahlen ziehen");
+            return;
         }
 
-        double c = Integer.parseInt(args[1]);
+        double t = c;
 
-        while (Math.abs(t * t - c) < 0.0001) {
-            double t = c;
-            t = t + (c / t) / 2;
+        while (Math.abs(t * t - c) >= 0.0001) {
+            t = (t + (c / t)) / 2;
         }
 
         System.out.println(t);
